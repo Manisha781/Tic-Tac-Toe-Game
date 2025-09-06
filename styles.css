@@ -1,0 +1,98 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #d0e8ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+h1 {
+  margin: 28px 0;
+  font-size: 40px;
+  color: #0d47a1;
+}
+#game {
+  display: grid;
+  grid-template-columns: repeat(3, 110px);
+  gap: 14px;
+  padding: 14px;
+  background: #e3f2fd;
+  border-radius: 22px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+}
+.cell {
+  width: 110px;
+  height: 110px;
+  background: white;
+  font-size: 52px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+  transition: background 0.25s, transform 0.15s;
+}
+.cell::after {
+  content: attr(data-value);
+  color: inherit;
+}
+.cell[data-value="X"] { color: #0d47a1; }
+.cell[data-value="O"] { color: #64b5f6; }
+.cell:hover {
+  background: #f4fbff;
+  transform: scale(1.05);
+}
+.cell.winner {
+  background: #1565c0;
+  color: white;
+  animation: bounce 0.4s ease;
+}
+.cell.dimmed {
+  opacity: 0.5;
+  pointer-events: none;
+}
+#status {
+  margin-top: 24px;
+  font-size: 22px;
+  color: #0d47a1;
+}
+#win-message {
+  margin: 22px 0;
+  padding: 10px 26px;
+  max-width: 260px;
+  background: #1565c0;
+  color: white;
+  font-size: 24px;
+  border-radius: 14px;
+  display: none;
+  animation: pop 0.5s ease;
+}
+#reset-btn {
+  display: none;
+  margin-top: 20px;
+  padding: 10px 26px;
+  border: none;
+  border-radius: 14px;
+  background: #1e88e5;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(30, 136, 229, .3);
+  transition: background 0.25s, transform 0.15s;
+}
+#reset-btn:hover {
+  background: #1565c0;
+  transform: translateY(-2px);
+}
+@keyframes bounce {
+  0% { transform: scale(1.2); }
+  50% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
